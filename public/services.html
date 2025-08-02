@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services - Patient Centered-Care</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2a5ea7;
+      --secondary: #e63946;
+      --accent: #f4a261;
+      --dark: #1d3557;
+      --light: #f1faee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      padding-top: 80px;
+    }
+
+    /* Video Background */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .video-background video {
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+
+    /* Header (Same as Contact Page) */
+    header {
+    background-color: rgba(42, 94, 167, 0.95);
+    color:white;
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .logo img {
+      height: 50px;
+    }
+
+    .logo-text h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .logo-text p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #f4a261;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #f4a261;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a.active {
+      color: #f4a261;
+    }
+
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    /* Services Content */
+    .services-hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.8),
+    rgba(255, 240, 245, 0.9)
+  );      margin: 2rem auto;
+      border-radius: 15px;
+      max-width: 1200px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .services-hero h1 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .service-card {
+      background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.8),
+    rgba(255, 240, 245, 0.9)
+  );      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .priority-tag {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .critical { background-color: #fee2e2; color: #dc2626; }
+    .high { background-color: #ffedd5; color: #ea580c; }
+    .medium { background-color: #fef9c3; color: #ca8a04; }
+
+    .emergency-services {
+  background: #e60000; /* Bright red */
+  color: white;
+  padding: 3rem 2rem;
+  border-radius: 15px;
+  margin: 3rem 0;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(230, 0, 0, 0.7), 0 0 40px rgba(230, 0, 0, 0.5);
+}
+
+.emergency-services h2,
+.emergency-services p {
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+   
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 3rem 0;
+      margin-top: 4rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+
+    .footer-column p {
+      margin-bottom: 1rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background-color: var(--accent);
+      color: var(--dark);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+
+
+    @media (max-width: 768px) {
+      .department-list {
+        columns: 1;
+      }
+
+      .services-hero h1 {
+        font-size: 2rem;
+      }
+
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="images/vidbg-final.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+
+  <header>
+    <div class="header-container">
+        <div class="logo">
+          <img src="images/iit.png" alt="Hospital Logo" style="height: 40px;">
+          <div class="logo-text">
+            <h1 style="font-size: 1.2rem;">Gregorio Lluch Memorial Hospital</h1>
+            <p style="font-size: 0.7rem;">Patient Centered-Care Queue Management System</p>
+          </div>
+        </div>
+        <nav>
+          <a href="Home.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html" class="active">Services</a>
+          <a href="appointment.html">Appointment</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+  </header>
+
+  <main>
+    <section class="services-hero">
+      <h1>Our Medical Services</h1>
+      <p>Quality care with intelligent patient prioritization</p>
+    </section>
+
+    <div class="services-container">
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-ambulance service-icon"></i>
+          <span class="priority-tag critical">Critical Care</span>
+          <h3>Emergency Services</h3>
+          <p>24/7 emergency care with AI-powered triage system for immediate prioritization</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fas fa-heartbeat service-icon"></i>
+          <span class="priority-tag high">High Priority</span>
+          <h3>Cardiology</h3>
+          <p>Advanced cardiac care with priority scheduling for acute conditions</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fas fa-baby service-icon"></i>
+          <span class="priority-tag medium">Medium Priority</span>
+          <h3>Pediatrics</h3>
+          <p>Specialized child healthcare with growth monitoring and vaccination services</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fas fa-bone service-icon"></i>
+          <span class="priority-tag medium">Medium Priority</span>
+          <h3>Orthopedics</h3>
+          <p>Bone and joint care with fracture prioritization system</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fas fa-brain service-icon"></i>
+          <span class="priority-tag high">High Priority</span>
+          <h3>Neurology</h3>
+          <p>Advanced neurological care with stroke response prioritization</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fas fa-x-ray service-icon"></i>
+          <span class="priority-tag medium">Medium Priority</span>
+          <h3>Diagnostic Imaging</h3>
+          <p>CT scans, MRI, and X-ray with priority scheduling</p>
+        </div>
+      </div>
+
+      <section class="emergency-services">
+        <h2><i class="fas fa-exclamation-triangle"></i> Emergency Care</h2>
+        <p>Immediate attention for critical conditions - No appointment needed</p>
+        <div class="emergency-info">
+          <p>24/7 Emergency Hotline: (063) 221-1111</p>
+          <p>Average Response Time: < 8 minutes</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>About Patient Centered-Care</h3>
+        <p>An innovative queue management system designed to enhance the queueing management at Gregorio Lluch Memorial Hospital.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="appointment.html">Appointments</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Gregorio Lluch Memorial Hospital, Iligan City</p>
+        <p><i class="fas fa-phone"></i> (063) 221-1234</p>
+        <p><i class="fas fa-envelope"></i> appointments@prioritycare.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Patient Centered-Care Queue System. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

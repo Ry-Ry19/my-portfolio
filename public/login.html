@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Centered-Care | Log In</title>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styling -->
+  <style>
+    :root {
+      --primary: #1976d2;
+      --secondary: #1565c0;
+      --accent: #64b5f6;
+      --light: #f7f7f7;
+      --text: #95d5df;
+      --danger: #db4437;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    #bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+      filter: brightness(0.6);
+    }
+
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+
+    .bubbles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: floatBubble 25s infinite;
+    }
+
+    @keyframes floatBubble {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+    }
+
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .form-box {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .form-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo img {
+      width: 80px;
+      margin-bottom: 1rem;
+    }
+
+    .logo h2 {
+      background: linear-gradient(45deg, var(--light), var(--accent));
+      background-clip: text; 
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    form {
+      margin-top: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--light);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #000000;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(100, 181, 246, 0.5);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--light);
+    }
+
+    .login-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-link a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Video background and overlays -->
+  <video id="bg-video" autoplay muted loop>
+    <source src="images/DocBg.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <div class="bg-overlay"></div>
+  <div class="bubbles"></div>
+
+  <!-- Login Form Container -->
+  <div class="login-container">
+    <div class="form-box">
+      <div class="logo">
+        <img src="images/iit.png" alt="Priority-Care Logo">
+        <h2>Patient Centered-Care</h2>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> Gmail Address</label>
+          <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+        </div>
+
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+
+        <button type="submit"><i class="fas fa-sign-in-alt"></i> Log In</button>
+
+        <div class="login-link">
+          Don't have an account? <a href="sign-up.html">Sign Up Now</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Bubble creation
+    function createBubbles() {
+      const bubblesContainer = document.querySelector('.bubbles');
+      for (let i = 0; i < 30; i++) {
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        bubble.style.left = `${Math.random() * 100}%`;
+        bubble.style.width = bubble.style.height = `${Math.random() * 20 + 10}px`;
+        bubble.style.animationDelay = `${Math.random() * 10}s`;
+        bubblesContainer.appendChild(bubble);
+      }
+    }
+    createBubbles();
+
+    // Login form submit
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const user = {
+    email: document.getElementById('email').value.trim(),
+    password: document.getElementById('password').value.trim()
+  };
+
+  fetch('/api/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(user)
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.message === 'Login successful!') {
+      // Redirect to dashboard
+      window.location.href = '/dashboard';
+    } else {
+      alert(data.message);
+    }
+  })
+  .catch(error => console.error('Error logging in:', error));
+});
+
+
+
+  </script>
+</body>
+</html>

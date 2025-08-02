@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priority-Care | Dashboard</title>
+  <link rel="stylesheet" href="css/Dashboard.css"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <img src="images/iit.png" alt="Hospital Logo">
+        <div class="logo-text">
+          <h2>Patient Centered-Care</h2>
+        </div>
+      </div>
+      <div class="sidebar-menu">
+        <div class="menu-item">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="menu-item">
+          <i class="fas fa-user-injured"></i>
+          <span>Patients</span>
+        </div>
+        <div class="menu-item active">
+          <i class="fas fa-clipboard-list"></i>
+          <span>Queue Management</span>
+        </div>
+        <div class="menu-item">
+          <i class="fas fa-calendar-check"></i>
+          <span>Appointments</span>
+        </div>
+        <div class="menu-item">
+          <i class="fas fa-chart-line"></i>
+          <span>Analytics</span>
+        </div>
+    
+        <div class="menu-item">
+    <i class="fas fa-sign-out-alt"></i>
+    <span onclick="window.location.href='login.html'">Log Out</span>
+  </div>
+        
+      </div>
+    </div>
+
+    
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="header">
+        <h1>Queue Management Dashboard</h1>
+        <div class="user-profile">
+          <img src="images/luffy3.jpg" alt="Doctor Avatar">
+          <span>Dr. Ryan Recososa</span>
+        </div>
+      </div>
+
+      
+
+      <!-- Stats Cards -->
+      <div class="stats-cards">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fas fa-user-injured"></i>
+          </div>
+          <div class="stat-info">
+            <h3>142</h3>
+            <p>Total Patients Today</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-info">
+            <h3>87</h3>
+            <p>Patients Served</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3>32</h3>
+            <p>Current Waiting</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="stat-info">
+            <h3>12</h3>
+            <p>Critical Cases</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Queue Management Section -->
+      <div class="queue-section">
+        <div class="section-header">
+          <h2>Patient Queue</h2>
+          <div>
+            <button class="action-btn">
+              <i class="fas fa-plus"></i> Add Patient
+            </button>
+          </div>
+        </div>
+
+        <div class="priority-tabs">
+          <div class="priority-tab active">All Patients</div>
+          <div class="priority-tab">Critical</div>
+          <div class="priority-tab">High Priority</div>
+          <div class="priority-tab">Medium Priority</div>
+          <div class="priority-tab">Low Priority</div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="queue-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Priority</th>
+                <th>Arrival Time</th>
+                <th>Day of Check-up</th>
+                <th>Department</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="patient-info">
+                    <div class="patient-avatar">JD</div>
+                    <div>
+                      <div class="patient-name">Juan Dela Cruz</div>
+                      <div class="patient-id">ID: P-10045</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="priority-badge critical">Critical</span></td>
+                <td>09:15 AM</td>
+                <td>25 min</td>
+                <td>Emergency</td>
+                <td><button class="action-btn">Attend</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="patient-info">
+                    <div class="patient-avatar">MS</div>
+                    <div>
+                      <div class="patient-name">Maria Santos</div>
+                      <div class="patient-id">ID: P-10046</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="priority-badge high">High</span></td>
+                <td>09:30 AM</td>
+                <td>10 min</td>
+                <td>Cardiology</td>
+                <td><button class="action-btn">Attend</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="patient-info">
+                    <div class="patient-avatar">RM</div>
+                    <div>
+                      <div class="patient-name">Robert Mendoza</div>
+                      <div class="patient-id">ID: P-10047</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="priority-badge critical">Critical</span></td>
+                <td>09:45 AM</td>
+                <td>5 min</td>
+                <td>Emergency</td>
+                <td><button class="action-btn">Attend</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="patient-info">
+                    <div class="patient-avatar">AG</div>
+                    <div>
+                      <div class="patient-name">Ana Garcia</div>
+                      <div class="patient-id">ID: P-10048</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="priority-badge medium">Medium</span></td>
+                <td>10:00 AM</td>
+                <td>0 min</td>
+                <td>Pediatrics</td>
+                <td><button class="action-btn">Attend</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="patient-info">
+                    <div class="patient-avatar">JL</div>
+                    <div>
+                      <div class="patient-name">Jose Lopez</div>
+                      <div class="patient-id">ID: P-10049</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="priority-badge low">Low</span></td>
+                <td>10:15 AM</td>
+                <td>0 min</td>
+                <td>General Medicine</td>
+                <td><button class="action-btn">Attend</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Queue Visualization -->
+      <div class="queue-section">
+        <div class="section-header">
+          <h2>Queue Visualization by Priority</h2>
+        </div>
+
+        <div class="queue-visualization">
+          <div class="queue-column">
+            <div class="queue-column-header">
+              <h3><i class="fas fa-exclamation-triangle" style="color: var(--secondary);"></i> Critical Cases</h3>
+              <span class="queue-count">2 patients</span>
+            </div>
+            <div class="queue-items">
+              <div class="queue-item critical">
+                <div class="queue-item-info">
+                  <div class="queue-item-avatar">JD</div>
+                  <div class="queue-item-details">
+                    <h4>Juan Dela Cruz</h4>
+                    <p>Emergency • ID: P-10045</p>
+                  </div>
+                </div>
+                <div class="queue-item-time">Waiting: 25 min</div>
+              </div>
+              <div class="queue-item critical">
+                <div class="queue-item-info">
+                  <div class="queue-item-avatar">RM</div>
+                  <div class="queue-item-details">
+                    <h4>Robert Mendoza</h4>
+                    <p>Emergency • ID: P-10047</p>
+                  </div>
+                </div>
+                <div class="queue-item-time">Waiting: 5 min</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="queue-column">
+            <div class="queue-column-header">
+              <h3><i class="fas fa-exclamation-circle" style="color: var(--accent);"></i> High Priority</h3>
+              <span class="queue-count">1 patient</span>
+            </div>
+            <div class="queue-items">
+              <div class="queue-item high">
+                <div class="queue-item-info">
+                  <div class="queue-item-avatar">MS</div>
+                  <div class="queue-item-details">
+                    <h4>Maria Santos</h4>
+                    <p>Cardiology • ID: P-10046</p>
+                  </div>
+                </div>
+                <div class="queue-item-time">Waiting: 10 min</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="queue-column">
+            <div class="queue-column-header">
+              <h3><i class="fas fa-info-circle" style="color: var(--warning);"></i> Medium Priority</h3>
+              <span class="queue-count">1 patient</span>
+            </div>
+            <div class="queue-items">
+              <div class="queue-item medium">
+                <div class="queue-item-info">
+                  <div class="queue-item-avatar">AG</div>
+                  <div class="queue-item-details">
+                    <h4>Ana Garcia</h4>
+                    <p>Pediatrics • ID: P-10048</p>
+                  </div>
+                </div>
+                <div class="queue-item-time">Waiting: 0 min</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="queue-column">
+            <div class="queue-column-header">
+              <h3><i class="fas fa-check-circle" style="color: var(--success);"></i> Low Priority</h3>
+              <span class="queue-count">1 patient</span>
+            </div>
+            <div class="queue-items">
+              <div class="queue-item low">
+                <div class="queue-item-info">
+                  <div class="queue-item-avatar">JL</div>
+                  <div class="queue-item-details">
+                    <h4>Jose Lopez</h4>
+                    <p>General Medicine • ID: P-10049</p>
+                  </div>
+                </div>
+                <div class="queue-item-time">Waiting: 0 min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/Dashboard.js"></script>
+</body>
+</html>

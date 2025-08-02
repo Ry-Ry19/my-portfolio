@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Patient Centered-Care</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2a5ea7;
+      --secondary: #e63946;
+      --accent: #f4a261;
+      --dark: #1d3557;
+      --light: #f1faee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      padding-top: 80px;
+    }
+
+    /* Video Background */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .video-background video {
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+
+    header {
+      background-color: rgba(42, 94, 167, 0.95);
+      color: white;
+      padding: 1rem 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 50px;
+    }
+
+    .logo-text h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .logo-text p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #f4a261;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #f4a261;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a.active {
+      color: #f4a261;
+    }
+
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* About Content */
+    .about-hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.8),
+    rgba(255, 240, 245, 0.9)
+  );      margin: 2rem auto;
+      border-radius: 15px;
+      max-width: 1200px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-hero h1 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .core-values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .value-card {
+      background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.8),
+    rgba(255, 240, 245, 0.9)
+  );      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .value-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 4rem;
+      width: 50%;
+      padding: 1.5rem;
+      background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.8),
+    rgba(255, 240, 245, 0.9)
+  );      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+    }
+
+    .team-section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .team-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .team-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 20px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        margin-left: 40px;
+      }
+      
+      .about-hero h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 3rem 0;
+      margin-top: 4rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+
+    .footer-column p {
+      margin-bottom: 1rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background-color: var(--accent);
+      color: var(--dark);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+
+
+    @media (max-width: 768px) {
+      .department-list {
+        columns: 1;
+      }
+
+      .services-hero h1 {
+        font-size: 2rem;
+      }
+
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="images/vidbg-final.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <img src="images/iit.png" alt="Hospital Logo" style="height: 40px;">
+        <div class="logo-text">
+          <h1 style="font-size: 1.2rem;">Gregorio Lluch Memorial Hospital</h1>
+          <p style="font-size: 0.7rem;">Patient Centered-Care Queue Management System</p>
+        </div>
+      </div>
+      <nav>
+        <a href="Home.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="appointment.html">Appointment</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <h1>About Patient Centered-Care</h1>
+      <p>Revolutionizing healthcare through intelligent patient prioritization</p>
+    </section>
+
+    <div class="core-values">
+      <div class="value-card">
+        <i class="fas fa-heartbeat value-icon"></i>
+        <h3>Patient-Centered Care</h3>
+        <p>Putting patient needs first with our AI-driven prioritization system</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-clock value-icon"></i>
+        <h3>Reduced Wait Times</h3>
+        <p>Average 40% reduction in patient waiting time since implementation</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-brain value-icon"></i>
+        <h3>Smart Technology</h3>
+        <p>AI-powered triage system ensuring critical cases get immediate attention</p>
+      </div>
+    </div>
+
+    <section class="timeline">
+      <div class="timeline-item">
+        <h3>2025 - Foundation</h3>
+        <p>Established as the first smart queue management system in Northern Mindanao</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2025 - Expansion</h3>
+        <p>Integrated AI-powered prioritization system across all departments</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2025 - Recognition</h3>
+        <p>Awarded Best Healthcare Innovation by the Department of Health</p>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <h2>Our Leadership Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-image" style="background-image: url('images/luffy.jpg')"></div>
+          <h3>Dr. Maria Santos</h3>
+          <p>Medical Director</p>
+        </div>
+        <div class="team-card">
+          <div class="team-image" style="background-image: url('images/luffy3.jpg')"></div>
+          <h3>Ryan Recososa</h3>
+          <p>System Architect</p>
+        </div>
+        <div class="team-card">
+          <div class="team-image" style="background-image: url('images/luffy1.jpg')"></div>
+          <h3>Dr. Juan Cruz</h3>
+          <p>Head of Emergency Medicine</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>About Patient Centered-Care</h3>
+        <p>A cutting-edge queue management system designed specifically for Gregorio Lluch Memorial City Hospital to enhance patient experience and operational efficiency.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="appointment.html">Appointments</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Gregorio Lluch Memorial Hospital, Iligan City</p>
+        <p><i class="fas fa-phone"></i> (063) 221-1234</p>
+        <p><i class="fas fa-envelope"></i> appointments@prioritycare.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Patient Centered-Care Queue System. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

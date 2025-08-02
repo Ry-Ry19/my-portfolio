@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priority-Care | Make an Appointment</title>
+  <link rel="stylesheet" href="css/appointment.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+          <source src="images/vidbg-final.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <img src="images/iit.png" alt="Hospital Logo">
+        <div class="logo-text">
+          <h1>Gregorio Lluch Memorial Hospital</h1>
+          <p>Patient Centered-Care Queue Management System</p>
+        </div>
+      </div>
+      <nav>
+        <a href="Home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="appointment.html" class="active">Appointment</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Appointment Hero Section -->
+    <section class="appointment-hero">
+      <h2>How are you feeling today?</h2>
+      <p>Schedule your visit with our healthcare professionals quickly and conveniently.</p>
+      
+      <button class="ai-symptom-checker" onclick="toggleChatbot()">
+  <i class="fas fa-robot"></i> AI Symptom Checker
+</button>
+
+      <p style="font-size: 0.9rem; margin-top: 0.5rem;">Let our AI help prioritize your condition before booking</p>
+    </section>
+
+    <!-- Appointment Form Section -->
+<section class="appointment-section">
+  <div class="appointment-form">
+    <div class="form-header">
+      <h3>Appointment Request</h3>
+      <p>Fill out the form to schedule your visit</p>
+    </div>
+    <form id="appointmentForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" class="form-control" required>
+      </div>
+
+      <!-- Removed: Preferred Date, Time, Department fields -->
+      <!-- Replaced with hidden inputs -->
+      <input type="hidden" name="date" value="">
+      <input type="hidden" name="time" value="">
+      <input type="hidden" name="department" value="">
+   
+
+      <div class="form-group">
+        <label for="symptoms">How are you feeling?</label>
+        <textarea id="symptoms" name="symptoms" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="form-group" style="display: none;">
+  <label for="priority">Priority Level (Optional)</label>
+  <select id="priority" name="priority" class="form-control">
+    <option value="">Select priority</option>
+    <option value="critical">Critical - Need immediate attention</option>
+    <option value="high">High - Urgent but not life-threatening</option>
+    <option value="medium">Medium - Needs care within 24 hours</option>
+    <option value="low">Low - Routine checkup or follow-up</option>
+  </select>
+</div>
+
+
+      <button type="submit" class="btn-submit">Request Appointment</button>
+    </form>
+  </div>
+</section>
+
+      
+      <div class="appointment-benefits">
+        <div class="benefits-header">
+          <h3>Why Book With Us?</h3>
+          <p>Experience healthcare designed around your needs</p>
+        </div>
+        <ul class="benefits-list">
+          <li class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="benefit-content">
+              <h4>Priority-Based Scheduling</h4>
+              <p>Patients with more urgent conditions are seen first, ensuring timely care for those who need it most.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="benefit-content">
+              <h4>Reduced Waiting Times</h4>
+              <p>Our smart queue system minimizes your time in the waiting room through efficient scheduling.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="benefit-content">
+              <h4>AI-Powered Triage</h4>
+              <p>Our symptom checker helps determine the appropriate priority level for your condition.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+            <div class="benefit-content">
+              <h4>Real-Time Notifications</h4>
+              <p>Receive updates about your appointment status via email or SMS.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chatbot Button -->
+<button class="chatbot-btn" onclick="toggleChatbot()">
+  <i class="fas fa-comment-medical"></i>
+</button>
+
+<!-- Chatbot Modal -->
+<div id="chatbotModal" class="chatbot-modal hidden">
+  <div class="chatbot-header">
+    <h4>Priority-Care Chatbot</h4>
+    <button onclick="toggleChatbot()">✖</button>
+  </div>
+  <div class="chatbot-body" id="chatLog">
+    <div class="bot-msg">Hello! I'm your virtual assistant. Please describe how you're feeling today.</div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="userInput" placeholder="Type your symptoms..." onkeypress="handleKey(event)">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+
+    
+    <!-- AI Priority Indicator Section -->
+    <section class="priority-indicator">
+      <h3>Want to know your possible symptoms?</h3>
+      <p>Our AI Symptom Checker can help assess your condition and proive a possible symptoms and findings of your illness.</p>
+      <button class="ai-symptom-checker" onclick="toggleChatbot()">
+  <i class="fas fa-robot"></i> Check My Feelings Now
+</button>
+
+      
+      <div class="priority-levels">
+        <div class="priority-level critical">
+          <h4>Critical</h4>
+          <p>Life-threatening conditions requiring immediate care</p>
+        </div>
+        <div class="priority-level high">
+          <h4>High</h4>
+          <p>Urgent conditions that need care within hours</p>
+        </div>
+        <div class="priority-level medium">
+          <h4>Medium</h4>
+          <p>Serious but stable conditions needing care within 24 hours</p>
+        </div>
+        <div class="priority-level low">
+          <h4>Low</h4>
+          <p>Routine checkups or non-urgent follow-ups</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <section class="patient-records">
+    <div class="records-header">
+      <h3>Appointment Records</h3>
+      <button class="action-btn" onclick="refreshRecords()">
+        <i class="fas fa-sync"></i> Refresh
+      </button>
+    </div>
+    <table class="records-table">
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Appointment Date</th>
+          <th>Department</th>
+          <th>Symptoms</th>
+          <th>Priority</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="recordsBody">
+
+    </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>About Patient Centered-Care</h3>
+        <p>An innovative queue management system designed to enhance the queueing management at Gregorio Lluch Memorial Hospital.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="appointment.html">Appointments</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Gregorio Lluch Memorial Hospital, Iligan City</p>
+        <p><i class="fas fa-phone"></i> (063) 221-1234</p>
+        <p><i class="fas fa-envelope"></i> appointments@prioritycare.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Patient Centered-Care Queue System. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="/js/appointment.js"></script>
+</body>
+</html>
